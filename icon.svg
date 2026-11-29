@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110"
+        fill="#8b6bd1"/>
+  <circle cx="256" cy="235" r="145"
+          fill="#fff0c9"/>
+  <circle cx="205" cy="210" r="18" fill="#35445c"/>
+  <circle cx="307" cy="210" r="18" fill="#35445c"/>
+  <path d="M205 275 Q256 325 307 275"
+        fill="none" stroke="#35445c"
+        stroke-width="13" stroke-linecap="round"/>
+  <path d="M390 45 L414 100 L474 106
+           L429 146 L440 205 L390 176
+           L340 205 L351 146 L306 106
+           L366 100 Z"
+        fill="#ffd34e"/>
+  <text x="256" y="445" text-anchor="middle"
+        font-size="48" font-weight="bold"
+        fill="white">الأمانة</text>
+</svg>

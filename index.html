@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><link rel="apple-touch-icon"
+href="./amanah-apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مغامرات الأمانة</title>
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#8b6bd1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الأمانة">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #d9f3ff, #fff0d9);
+    color: #35445c;
+    text-align: center;
+    min-height: 100vh;
+}
+
+header {
+    background: #ffffff;
+    padding: 18px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+h1 {
+    color: #7456b8;
+    margin: 5px;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    background: white;
+    border-radius: 25px;
+    padding: 30px 20px;
+    box-shadow: 0 8px 25px #0001;
+}
+
+.screen.active {
+    display: block;
+}
+
+.character {
+    font-size: 100px;
+    margin: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 16px;
+    padding: 15px 25px;
+    margin: 10px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+.start-btn {
+    background: #8b6bd1;
+    color: white;
+}
+
+.option {
+    background: #e8f4ff;
+    color: #35445c;
+    width: 90%;
+    max-width: 500px;
+    min-height: 65px;
+    border: 2px solid #c6dff5;
+}
+
+.option:focus {
+    outline: 3px solid #7456b8;
+}
+
+.progress {
+    background: #eee;
+    height: 15px;
+    border-radius: 20px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #79c99e;
+    transition: 0.4s;
+}
+
+#feedback {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 20px 0;
+    min-height: 55px;
+}
+
+.correct {
+    color: #26975b;
+}
+
+.try-again {
+    color: #d58a30;
+}
+
+.next-btn {
+    background: #65bd91;
+    color: white;
+}
+
+.score {
+    font-size: 22px;
+    color: #7456b8;
+    margin: 15px;
+}
+
+.scene {
+    background: #f5f2ff;
+    border-radius: 20px;
+    padding: 20px;
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.small {
+    color: #777;
+    font-size: 15px;
+}
+
+footer {
+    padding: 20px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌟 مغامرات الأمانة 🌟</h1>
+    <div class="subtitle">كن بطل الأمانة وتعلم كيف تحترم أشياء الآخرين</div>
+</header>
+
+<div class="container">
+
+    <!-- شاشة البداية -->
+    <section id="home" class="screen active">
+        <div class="character">🧒🏻</div>
+        <h2>أهلًا يا صديقي!</h2>
+        <p>أنا سامي، هيا نلعب ونتعلم كيف نكون أطفالًا أمناء ❤️</p>
+        <p>هل أنت مستعد للمغامرة؟</p>
+        <button class="start-btn" onclick="startGame()">
+            ابدأ المغامرة 🚀
+        </button>
+        <p class="small">اللعبة مناسبة للأطفال من 4 إلى 6 سنوات</p>
+    </section>
+
+    <!-- شاشة اللعب -->
+    <section id="game" class="screen">
+        <div class="score">
+            ⭐ النجوم: <span id="stars">0</span>
+        </div>
+
+        <p id="levelText">الموقف الأول</p>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="scene" id="scene">🚗</div>
+
+        <h2 id="question"></h2>
+
+        <div id="choices"></div>
+
+        <div id="feedback"></div>
+
+        <button id="nextBtn" class="next-btn"
+                style="display:none" onclick="nextQuestion()">
+            التالي ➡️
+        </button>
+
+        <button onclick="speakCurrent()">
+            🔊 اسمع السؤال
+        </button>
+    </section>
+
+    <!-- شاشة النهاية -->
+    <section id="finish" class="screen">
+        <div class="character">🏆</div>
+        <h2>أحسنت يا بطل!</h2>
+        <p>لقد أنهيت مغامرة الأمانة بنجاح!</p>
+        <div class="score">
+            ⭐ نجومك: <span id="finalStars">0</span>
+        </div>
+        <h2>أنت بطل الأمانة 🌟</h2>
+        <p>تذكر دائمًا: أستأذن قبل أن آخذ شيئًا ليس ملكي.</p>
+        <button class="start-btn" onclick="startGame()">
+            العب مرة أخرى 🔄
+        </button>
+    </section>
+
+</div>
+
+<footer>
+    ❤️ الأمانة تجعلنا أصدقاء أفضل ❤️
+</footer>
+
+<script>
+
+const questions = [
+    {
+        scene: "🚗 👧🏻",
+        question: "أعجبتك سيارة صديقتك، ماذا تفعل؟",
+        options: [
+            "أستأذن منها أولًا 🙋",
+            "آخذ السيارة دون سؤال",
+            "أخفي السيارة"
+        ],
+        correct: 0,
+        success: "رائع! الاستئذان تصرف جميل 👏",
+        hint: "نسأل صاحبة اللعبة قبل استخدامها."
+    },
+
+    {
+        scene: "✏️ 👦🏻",
+        question: "وجدت قلمًا ليس ملكك، ماذا تفعل؟",
+        options: [
+            "أحتفظ بالقلم",
+            "أسأل عن صاحبه وأعيده",
+            "أخفيه في حقيبتي"
+        ],
+        correct: 1,
+        success: "أحسنت! إعادة الأشياء لأصحابها أمانة 🌟",
+        hint: "هذا القلم له صاحب، ساعد في إعادته إليه."
+    },
+
+    {
+        scene: "🧸 👧🏻",
+        question: "أخذت لعبة صديقك دون قصد، ماذا تفعل؟",
+        options: [
+            "أخفيها",
+            "أتركها معي",
+            "أعيدها وأعتذر"
+        ],
+        correct: 2,
+        success: "ممتاز! الاعتذار وإعادة اللعبة تصرف صحيح ❤️",
+        hint: "يمكنك إعادة اللعبة والاعتذار لصديقك."
+    },
+
+    {
+        scene: "🎒 🧸",
+        question: "وجدت لعبة في الحديقة، ماذا تفعل؟",
+        options: [
+            "آخذها إلى البيت",
+            "أخبر المعلمة وأبحث عن صاحبها",
+            "أخفيها"
+        ],
+        correct: 1,
+        success: "برافو! أنت تحافظ على أشياء الآخرين 🏆",
+        hint: "اطلب مساعدة المعلمة حتى تصل اللعبة لصاحبها."
+    },
+
+    {
+        scene: "🎨 🖍️",
+        question: "تريد استخدام ألوان صديقك، ماذا تفعل؟",
+        options: [
+            "أطلب الإذن منه",
+            "آخذها دون أن يلاحظ",
+            "أخفيها بعد استخدامها"
+        ],
+        correct: 0,
+        success: "أنت طفل أمين وتحترم أصدقاءك ⭐",
+        hint: "من الجميل أن تستأذن قبل استخدام أشياء الآخرين."
+    }
+];
+
+let current = 0;
+let stars = 0;
+let answered = false;
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const message = new SpeechSynthesisUtterance(text);
+    message.lang = "ar-EG";
+    message.rate = 0.85;
+    message.pitch = 1.1;
+
+    window.speechSynthesis.speak(message);
+}
+
+function startGame() {
+    current = 0;
+    stars = 0;
+    document.getElementById("stars").textContent = stars;
+    showScreen("game");
+    loadQuestion();
+}
+
+function loadQuestion() {
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("levelText").textContent =
+        "الموقف رقم " + (current + 1) + " من " + questions.length;
+
+    document.getElementById("progressBar").style.width =
+        (current / questions.length * 100) + "%";
+
+    document.getElementById("scene").textContent = q.scene;
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextBtn").style.display = "none";
+
+    const choices = document.getElementById("choices");
+    choices.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(index);
+
+        choices.appendChild(button);
+    });
+
+    setTimeout(() => speak(q.question), 300);
+}
+
+function checkAnswer(index) {
+    if (answered) return;
+
+    const q = questions[current];
+    const feedback = document.getElementById("feedback");
+
+    if (index === q.correct) {
+        answered = true;
+        stars++;
+
+        document.getElementById("stars").textContent = stars;
+
+        feedback.textContent = q.success;
+        feedback.className = "correct";
+
+        speak(q.success);
+
+        document.querySelectorAll(".option").forEach(button => {
+            button.disabled = true;
+            button.style.opacity = "0.65";
+        });
+
+        document.getElementById("nextBtn").style.display = "inline-block";
+
+    } else {
+        feedback.textContent = "حاول مرة أخرى يا بطل ❤️ " + q.hint;
+        feedback.className = "try-again";
+
+        speak("حاول مرة أخرى يا بطل. " + q.hint);
+    }
+}
+
+function speakCurrent() {
+    speak(questions[current].question);
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        finishGame();
+    }
+}
+
+function finishGame() {
+    document.getElementById("progressBar").style.width = "100%";
+    document.getElementById("finalStars").textContent = stars;
+
+    showScreen("finish");
+
+    speak("أحسنت يا بطل! أنت بطل الأمانة. شكرًا لك!");
+}
+
+</script>
+
+</body>
+</html>
